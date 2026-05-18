@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class ServiceImage extends Model
+{
+    use HasFactory;
+
+    protected $fillable = ['service_id', 'image', 'caption', 'order'];
+
+    public function service()
+    {
+        return $this->belongsTo(Service::class);
+    }
+
+    public function getImageUrlAttribute()
+    {
+        return $this->image ? asset('storage/' . $this->image) : '';
+    }
+}
